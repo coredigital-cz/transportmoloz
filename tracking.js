@@ -124,18 +124,24 @@
   /* ---------- Bannerul ---------- */
   var CSS = [
     '#dm-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:640px;margin:0 auto;',
-    'background:#141414;color:#f0f0f0;border:1px solid #2a2a2a;border-radius:16px;padding:18px 18px 16px;',
-    'max-height:80vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.6);font:400 14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif}',
+    'background:#0A2D3C;color:#EAF0F2;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 18px 16px;',
+    'max-height:80vh;overflow:auto;box-shadow:0 14px 44px rgba(0,0,0,.45);',
+    'font:400 14px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}',
     '#dm-cc[hidden]{display:none}',
-    '#dm-cc h2{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff}',
-    '#dm-cc p{margin:0 0 14px;color:#cfcfcf;font-size:13px}',
-    '#dm-cc a{color:#e8a020;text-decoration:underline}',
+    '#dm-cc h2{margin:0 0 8px;font:700 24px/1.05 "Barlow Condensed","Barlow",sans-serif;color:#fff}',
+    '#dm-cc p{margin:0 0 14px;color:#C5D2D7;font-size:14px}',
+    '#dm-cc details{margin:-6px 0 14px;border:0}',
+    '#dm-cc details:last-child{border:0}',
+    '#dm-cc summary{display:inline-block;padding:4px 0;cursor:pointer;color:#fff;font:600 14px/1.4 "Barlow",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}',
+    '#dm-cc summary::after{content:none!important}',
+    '#dm-cc details p{margin:8px 0 0;padding:0;max-width:none}',
     '#dm-cc .dm-row{display:flex;gap:10px;flex-wrap:wrap}',
-    '#dm-cc button{flex:1 1 140px;cursor:pointer;border-radius:12px;padding:12px 16px;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;',
-    'border:2px solid #e8a020;min-height:44px}',
-    '#dm-cc .dm-yes{background:#e8a020;color:#000}',
-    '#dm-cc .dm-no{background:transparent;color:#e8a020}',
-    '#dm-cc button:focus-visible{outline:3px solid #fff;outline-offset:2px}',
+    '#dm-cc button{flex:1 1 140px;cursor:pointer;border-radius:12px;padding:12px 16px;min-height:48px;',
+    'font:600 16px "Barlow",system-ui,sans-serif;border:2px solid #fff}',
+    '#dm-cc .dm-yes{background:#fff;color:#0A2D3C}',
+    '#dm-cc .dm-no{background:transparent;color:#fff}',
+    '#dm-cc button:focus-visible{outline:3px solid #E8590C;outline-offset:2px}',
+    '@media(min-width:900px){#dm-cc{left:auto;right:20px;bottom:20px;margin:0;max-width:460px}}',
     'footer a{color:inherit;text-decoration:underline}'
   ].join('');
 
@@ -154,11 +160,12 @@
     box.hidden = true;
     box.innerHTML =
       '<h2>Cookie-uri și măsurarea reclamelor</h2>' +
-      '<p>Dacă sunteți de acord, folosim cookie-uri Google Ads (Google Ireland Ltd.) ca să aflăm câte persoane ne sună sau ne scriu ' +
-      'după ce văd o reclamă. Ele rețin identificatorul reclamei și informația că ați apăsat pe telefon, WhatsApp sau pe formular, ' +
-      'timp de până la 90 de zile. Fără acordul dumneavoastră nu se încarcă niciun script Google și nu se setează niciun cookie de acest fel; ' +
-      'site-ul funcționează la fel. Formularul nu trimite datele către site: doar deschide WhatsApp cu mesajul completat, pe care îl trimiteți dumneavoastră. ' +
-      'Alegerea se poate schimba oricând din „Setări cookie-uri”, din josul paginii. Contact: Debarasări Mureș, +40 752 688 057.</p>' +
+      '<p>Folosim cookie-uri Google Ads doar cu acordul dumneavoastră, ca să aflăm câte persoane ne sună sau ne scriu după o reclamă. ' +
+      'Fără acord, site-ul funcționează la fel.</p>' +
+      '<details><summary>Detalii</summary><p>Cookie-urile aparțin Google Ireland Ltd. Ele rețin identificatorul reclamei și informația că ați apăsat pe telefon, ' +
+      'WhatsApp sau pe formular, timp de până la 90 de zile. Fără acord nu se încarcă niciun script Google și nu se setează niciun cookie de acest fel. ' +
+      'Formularul nu trimite datele către site: doar deschide WhatsApp cu mesajul completat, pe care îl trimiteți dumneavoastră. ' +
+      'Alegerea se poate schimba oricând din „Setări cookie-uri”, din josul paginii. Contact: Debarasări Mureș, +40 752 688 057.</p></details>' +
       '<div class="dm-row">' +
       '<button type="button" class="dm-yes" data-v="granted">Accept</button>' +
       '<button type="button" class="dm-no" data-v="denied">Refuz</button>' +
