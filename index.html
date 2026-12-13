@@ -761,13 +761,15 @@ footer{
         <textarea id="cf-msg" required placeholder="Ce trebuie debarasat, etajul, dacă există lift..."></textarea>
       </div>
       <button type="submit" class="btn btn-gold" style="justify-content:center;width:100%">Trimite solicitarea</button>
+      <p style="font-size:.8rem;color:#9ca3af;margin:10px 0 0;line-height:1.5">Datele introduse se folosesc doar pentru mesajul WhatsApp pe care îl trimiteți dumneavoastră.</p>
     </form>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  © <span id="yr"></span> debarasari mures. Toate drepturile rezervate.
+  © <span id="yr"></span> debarasari mures. Toate drepturile rezervate.<br>
+  <a href="#" onclick="CCOpen();return false" style="color:inherit;text-decoration:underline">Setări cookie-uri</a>
 </footer>
 
 <!-- WHATSAPP FLOAT -->
@@ -834,5 +836,6 @@ function handleSubmit(e){
 }
 </script>
 
+<script src="/tracking.js" defer></script>
 </body>
 </html>
